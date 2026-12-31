@@ -1,1 +1,400 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e7eb">
+<title>DA | Girly Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink:#f4dce3;
+--light:#fff7f9;
+--rose:#b77b8c;
+--gold:#c49a72;
+--black:#21191d;
+--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:var(--light);
+color:var(--black);
+}
+button{cursor:pointer;font-family:inherit}
+.announcement{
+background:#21191d;color:#fff;
+text-align:center;padding:10px;
+font-size:11px;letter-spacing:2px;
+}
+header{
+position:sticky;top:0;z-index:10;
+background:#fff9faeF;
+backdrop-filter:blur(20px);
+border-bottom:1px solid #ead6dc;
+}
+.nav{
+max-width:1250px;margin:auto;padding:17px 5%;
+display:flex;align-items:center;justify-content:space-between;
+gap:20px;
+}
+.logo{
+font-family:"Playfair Display",serif;
+font-size:30px;letter-spacing:4px;
+color:#a96d7f;font-weight:700;
+}
+.logo small{
+display:block;text-align:center;
+font-family:Poppins;font-size:8px;
+letter-spacing:5px;color:#9c777e;
+}
+.links{display:flex;gap:25px;align-items:center}
+.links a{
+text-decoration:none;color:#42333a;
+font-size:12px;letter-spacing:1px;
+}
+.actions{display:flex;gap:12px;align-items:center}
+.action{
+border:1px solid #ead3da;
+background:#fff;padding:9px 13px;
+border-radius:30px;color:#65434e;
+font-size:12px;
+}
+.hero{
+max-width:1400px;margin:24px auto;
+padding:0 4%;
+}
+.hero-inner{
+min-height:510px;border-radius:28px;
+overflow:hidden;position:relative;
+background:
+linear-gradient(90deg,rgba(36,20,28,.72),rgba(36,20,28,.08)),
+url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center/cover;
+display:flex;align-items:center;
+padding:8%;
+}
+.hero-content{max-width:510px;color:white}
+.eyebrow{
+letter-spacing:5px;font-size:11px;
+color:#f3d4dc;
+}
+.hero h1{
+font-family:"Playfair Display",serif;
+font-size:clamp(45px,7vw,83px);
+line-height:1.05;margin:20px 0;
+font-weight:500;
+}
+.hero p{font-size:13px;line-height:2;color:#f7e9ed}
+.primary{
+background:linear-gradient(120deg,#d6a2b0,#b57a8b);
+border:1px solid #e8c1cb;
+color:white;padding:15px 30px;
+border-radius:30px;font-size:11px;
+letter-spacing:2px;margin-top:20px;
+}
+.section{
+max-width:1250px;margin:80px auto;
+padding:0 5%;
+}
+.heading{text-align:center;margin-bottom:35px}
+.heading span{
+color:#b47b8b;letter-spacing:4px;font-size:10px;
+}
+.heading h2{
+font-family:"Playfair Display",serif;
+font-size:38px;font-weight:500;margin:12px 0;
+}
+.heading p{font-size:12px;color:#927e84}
+.categories{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:18px;
+}
+.category{
+height:280px;position:relative;
+overflow:hidden;border-radius:18px;
+background:#ead9df;
+}
+.category img{
+width:100%;height:100%;object-fit:cover;
+transition:.5s;
+}
+.category:hover img{transform:scale(1.07)}
+.category-label{
+position:absolute;bottom:15px;left:15px;right:15px;
+padding:15px;text-align:center;
+background:#fff9f1e8;backdrop-filter:blur(10px);
+border-radius:12px;
+font-family:"Playfair Display",serif;
+font-size:21px;
+}
+.products{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+.product{
+background:white;padding:12px;
+border-radius:16px;
+border:1px solid #f0e1e5;
+}
+.product img{
+width:100%;height:270px;
+object-fit:cover;border-radius:12px;
+background:#f5e8ec;
+}
+.product h3{font-size:13px;font-weight:500}
+.price{color:#a66b7c;font-size:14px;font-weight:600}
+.product button{
+width:100%;padding:11px;
+border:1px solid #d8abb7;
+background:#fff8fa;color:#875766;
+border-radius:25px;font-size:11px;
+}
+.banner{
+background:linear-gradient(120deg,#e9cbd4,#f9e8ec);
+padding:65px 20px;text-align:center;
+}
+.banner h2{
+font-family:"Playfair Display",serif;
+font-size:38px;font-weight:500;
+}
+.banner p{font-size:12px;letter-spacing:1px}
+.features{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;text-align:center;
+margin-top:60px;
+}
+.feature{padding:20px}
+.feature b{display:block;font-family:"Playfair Display";font-size:18px}
+.feature p{font-size:11px;color:#927e84}
+footer{
+background:#21191d;color:#f8e7eb;
+padding:50px 5%;text-align:center;
+}
+footer .logo{color:#e4b8c5}
+footer p{font-size:11px;color:#c8b3ba}
+.overlay{
+position:fixed;inset:0;background:#0006;
+z-index:20;display:none;
+}
+.cart{
+position:fixed;right:-420px;top:0;height:100%;
+width:min(390px,90%);background:white;
+z-index:21;padding:25px;
+transition:.3s;overflow:auto;
+}
+.cart.open{right:0}
+.overlay.open{display:block}
+.cart-head{display:flex;justify-content:space-between}
+.cart-item{
+padding:15px 0;border-bottom:1px solid #eee;
+font-size:13px;
+}
+.cart-total{font-weight:600;margin:25px 0}
+.close{border:0;background:none;font-size:25px}
+@media(max-width:750px){
+.links{display:none}
+.nav{padding:14px 4%}
+.logo{font-size:25px}
+.hero-inner{min-height:450px;padding:8%}
+.categories{grid-template-columns:repeat(2,1fr)}
+.category{height:220px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.product img{height:200px}
+.features{grid-template-columns:repeat(2,1fr)}
+.heading h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+<div class="announcement" id="announcement">
+WELCOME TO DA GIRLY SHOP — FASHION IN EVERY DETAIL
+</div>
+
+<header>
+<nav class="nav">
+<div class="logo">DA<small>GIRLY SHOP</small></div>
+<div class="links">
+<a href="#home" data-en="HOME" data-ar="الرئيسية">HOME</a>
+<a href="#categories" data-en="CATEGORIES" data-ar="الأقسام">CATEGORIES</a>
+<a href="#products" data-en="COLLECTION" data-ar="المجموعة">COLLECTION</a>
+<a href="#contact" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</a>
+</div>
+<div class="actions">
+<button class="action" onclick="toggleLanguage()" id="langBtn">AR</button>
+<button class="action" onclick="openCart()">♡ <span id="cartCount">0</span></button>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-inner">
+<div class="hero-content">
+<div class="eyebrow" id="heroEyebrow">THE NEW COLLECTION</div>
+<h1 id="heroTitle">Elegance<br>is an Attitude.</h1>
+<p id="heroDesc">Discover a world of feminine elegance, beautiful details and timeless style.</p>
+<button class="primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})" id="shopBtn">EXPLORE COLLECTION</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="heading">
+<span id="catSmall">DISCOVER YOUR STYLE</span>
+<h2 id="catTitle">Shop By Category</h2>
+<p id="catDesc">Find the perfect pieces for every moment.</p>
+</div>
+<div class="categories">
+<div class="category">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80">
+<div class="category-label" data-en="Clothing" data-ar="ملابس">Clothing</div>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80">
+<div class="category-label" data-en="Dresses" data-ar="فساتين">Dresses</div>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80">
+<div class="category-label" data-en="Bags" data-ar="حقائب">Bags</div>
+</div>
+<div class="category">
+<img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80">
+<div class="category-label" data-en="Shoes" data-ar="أحذية">Shoes</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="heading">
+<span id="featuredSmall">CURATED FOR YOU</span>
+<h2 id="featuredTitle">Featured Collection</h2>
+<p id="featuredDesc">A little something to make you feel beautiful.</p>
+</div>
+<div class="products" id="productGrid"></div>
+</section>
+
+<section class="banner">
+<span id="bannerSmall">A TOUCH OF ELEGANCE</span>
+<h2 id="bannerTitle">Fashion in Every Detail</h2>
+<p id="bannerDesc">Your style, your story, your moment.</p>
+</section>
+
+<section class="section features">
+<div class="feature">♡<b id="f1">Premium Quality</b><p id="fp1">Carefully selected pieces</p></div>
+<div class="feature">✧<b id="f2">Fast Delivery</b><p id="fp2">Delivered to your door</p></div>
+<div class="feature">♧<b id="f3">Secure Payment</b><p id="fp3">Safe shopping experience</p></div>
+<div class="feature">♡<b id="f4">Made With Love</b><p id="fp4">Every detail matters</p></div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="logo">DA<small>GIRLY SHOP</small></div>
+<p id="footerText">Fashion in every detail.</p>
+<p>© 2026 DA GIRLY SHOP. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart">
+<div class="cart-head">
+<h2 id="cartTitle">Your Shopping Bag</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total" id="cartTotal">Total: $0</div>
+<button class="primary" style="width:100%" onclick="checkout()" id="checkoutBtn">CONTINUE TO CHECKOUT</button>
+</aside>
+
+<script>
+let cart=[];
+let isArabic=false;
+
+const demoProducts=[
+{name:"Elegant Pink Dress",price:45,image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"},
+{name:"Classic Handbag",price:35,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"},
+{name:"Chic Heels",price:39,image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80"},
+{name:"Summer Outfit",price:29,image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"}
+];
+
+function renderProducts(){
+document.getElementById('productGrid').innerHTML=demoProducts.map((p,i)=>`
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">$${p.price}</div>
+<button onclick="addToCart(${i})">${isArabic?'أضيفي إلى السلة':'ADD TO BAG'}</button>
+</div>`).join('');
+}
+
+function addToCart(i){
+cart.push(demoProducts[i]);
+updateCart();
+}
+function updateCart(){
+document.getElementById('cartCount').textContent=cart.length;
+document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`
+<div class="cart-item">${p.name} — $${p.price}
+<button onclick="removeItem(${i})" style="float:right">×</button></div>`).join('');
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById('cartTotal').textContent=(isArabic?'المجموع: ':'Total: ')+'$'+total;
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){
+document.getElementById('cart').classList.add('open');
+document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+document.getElementById('cart').classList.remove('open');
+document.getElementById('overlay').classList.remove('open');
+}
+function toggleLanguage(){
+isArabic=!isArabic;
+document.documentElement.lang=isArabic?'ar':'en';
+document.documentElement.dir=isArabic?'rtl':'ltr';
+document.getElementById('langBtn').textContent=isArabic?'EN':'AR';
+
+const ids={
+announcement:['أهلاً بكِ في DA GIRLY SHOP — الأناقة في كل تفصيل','WELCOME TO DA GIRLY SHOP — FASHION IN EVERY DETAIL'],
+heroEyebrow:['المجموعة الجديدة','THE NEW COLLECTION'],
+heroTitle:['الأناقة أسلوب حياة','Elegance is an Attitude.'],
+heroDesc:['اكتشفي عالم الأناقة الأنثوية والتفاصيل الجميلة.','Discover a world of feminine elegance, beautiful details and timeless style.'],
+shopBtn:['اكتشفي المجموعة','EXPLORE COLLECTION'],
+catSmall:['اكتشفي أسلوبك','DISCOVER YOUR STYLE'],
+catTitle:['تسوقي حسب القسم','Shop By Category'],
+catDesc:['اختاري القطع المناسبة لكل لحظة.','Find the perfect pieces for every moment.'],
+featuredSmall:['اختيرت لكِ','CURATED FOR YOU'],
+featuredTitle:['المجموعة المميزة','Featured Collection'],
+featuredDesc:['قطع جميلة لتشعري دائماً بالتميز.','A little something to make you feel beautiful.'],
+bannerSmall:['لمسة من الأناقة','A TOUCH OF ELEGANCE'],
+bannerTitle:['الأناقة في كل تفصيل','Fashion in Every Detail'],
+bannerDesc:['أسلوبك، قصتك، لحظتك.','Your style, your story, your moment.'],
+f1:['جودة ممتازة','Premium Quality'],fp1:['قطع مختارة بعناية','Carefully selected pieces'],
+f2:['توصيل سريع','Fast Delivery'],fp2:['حتى باب منزلك','Delivered to your door'],
+f3:['دفع آمن','Secure Payment'],fp3:['تجربة تسوق آمنة','Safe shopping experience'],
+f4:['صنع بحب','Made With Love'],fp4:['كل تفصيل مهم','Every detail matters'],
+footerText:['الأناقة في كل تفصيل.','Fashion in every detail.'],
+cartTitle:['حقيبة التسوق','Your Shopping Bag'],
+checkoutBtn:['متابعة إتمام الطلب','CONTINUE TO CHECKOUT']
+};
+for(const [id,v] of Object.entries(ids)){
+document.getElementById(id).textContent=v[isArabic?0:1];
+}
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.textContent=el.dataset[isArabic?'ar':'en'];
+});
+renderProducts();
+updateCart();
+}
+
+function checkout(){
+alert(isArabic?'سنجهز صفحة إتمام الطلب في الخطوة القادمة.':'We will set up checkout in the next step.');
+}
+renderProducts();
+</script>
+</body>
+</html>
