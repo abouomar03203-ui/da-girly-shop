@@ -7,10 +7,7 @@
 <title>DA GIRLY SHOP | Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
---pink:#e58bb4;--pale:#fce8f1;--gold:#bd9875;
---bg:#fff8fb;--card:#fff;--txt:#573d4b;--line:#f0dce6;
-}
+:root{--pink:#e58bb4;--pale:#fce8f1;--bg:#fff8fb;--card:#fff;--txt:#573d4b;--line:#f0dce6}
 body.dark{--bg:#19141a;--card:#29212a;--txt:#fff0f6;--line:#493644;--pale:#493443}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,sans-serif}
@@ -18,10 +15,10 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px}
 .login-card{width:min(420px,100%);background:var(--card);padding:32px;border-radius:25px;text-align:center;box-shadow:0 15px 50px #bd789326}
-.logo{font-size:35px;font-weight:900;color:var(--pink);letter-spacing:2px}
+.logo{font-size:34px;font-weight:900;color:var(--pink)}
 .login-card input{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt)}
 .primary{background:var(--pink);color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:bold}
-.login-card .primary{width:100%;margin-top:8px}
+.login-card .primary{width:100%}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header strong{color:var(--pink);font-size:23px}
 .soft{background:var(--pale);color:var(--txt);border:0;border-radius:10px;padding:11px 14px}
@@ -30,7 +27,6 @@ aside{width:220px;flex-shrink:0;background:var(--card);padding:18px;border-right
 aside button{display:block;width:100%;padding:14px;text-align:left;border:0;background:transparent;color:var(--txt);border-radius:10px;margin:5px 0}
 aside button.active,aside button:hover{background:var(--pale)}
 main{padding:25px;width:100%;min-width:0}
-h2{margin-top:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
 .stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
 .stat small{opacity:.7}.stat b{display:block;font-size:29px;color:var(--pink);margin-top:10px}
@@ -38,21 +34,26 @@ h2{margin-top:0}
 input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt)}
 textarea{min-height:85px}
 .full{grid-column:1/-1}
+.photo-box{border:2px dashed var(--pink);border-radius:15px;padding:18px;text-align:center;background:var(--pale)}
+.photo-box input{margin-top:10px}
+#preview{display:none;width:150px;height:150px;object-fit:cover;border-radius:15px;margin:12px auto 0}
 .tablewrap{overflow-x:auto}
 table{width:100%;min-width:550px;border-collapse:collapse}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-td img{width:55px;height:55px;object-fit:cover;border-radius:9px}
+td img{width:60px;height:60px;object-fit:cover;border-radius:9px}
 .edit,.delete{padding:8px 10px;border:0;border-radius:8px;margin:2px}
 .edit{background:var(--pale);color:var(--txt)}
 .delete{background:#ffe0e0;color:#a22}
 .hidden{display:none!important}
 #message,#loginMessage{color:var(--pink);margin-top:12px;overflow-wrap:anywhere}
-.note{font-size:13px;opacity:.7}
 @media(max-width:700px){
-.layout{display:block}aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px}
 aside button{white-space:nowrap;width:auto}
-main{padding:14px}.stats{grid-template-columns:1fr 1fr}
-.formgrid{grid-template-columns:1fr}.full{grid-column:auto}
+main{padding:14px}
+.stats{grid-template-columns:1fr 1fr}
+.formgrid{grid-template-columns:1fr}
+.full{grid-column:auto}
 }
 </style>
 </head>
@@ -62,8 +63,8 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
  <div class="login-card">
   <div class="logo">DA GIRLY</div>
   <p>SHOP ADMIN PANEL ♡</p>
-  <input id="email" type="email" placeholder="Your admin email">
-  <input id="password" type="password" placeholder="Your password">
+  <input id="email" type="email" placeholder="Admin email">
+  <input id="password" type="password" placeholder="Password">
   <button class="primary" onclick="login()">LOGIN</button>
   <div id="loginMessage"></div>
  </div>
@@ -95,7 +96,7 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
  </div>
  <div class="panel">
   <h3>Your store at a glance</h3>
-  <p>Use the Products section to add and manage your products.</p>
+  <p>Manage your products and photos from here.</p>
  </div>
 </section>
 
@@ -106,6 +107,7 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
   <div class="formgrid">
    <input id="pName" placeholder="Product name">
    <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price in USD">
+
    <select id="pCategory">
     <option value="">Select category</option>
     <option>Clothing</option><option>Dresses</option><option>Tops</option>
@@ -116,16 +118,25 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
     <option>Lingerie</option><option>Sleepwear</option><option>Sunglasses</option>
     <option>Scarves</option><option>Swimwear</option><option>Gifts</option>
    </select>
-   <input id="pImage" placeholder="Product image URL">
+
+   <div class="photo-box full">
+    <strong>Choose Product Photo ♡</strong>
+    <p>Choose an image from your phone or computer</p>
+    <input id="pPhoto" type="file" accept="image/*">
+    <img id="preview" alt="Photo preview">
+    <p class="note">Maximum recommended size: 5 MB</p>
+   </div>
+
    <textarea id="pDescription" class="full" placeholder="Product description"></textarea>
    <label class="full"><input id="pActive" type="checkbox" checked style="width:auto"> Show product in store</label>
    <div class="full">
-    <button class="primary" onclick="saveProduct()">SAVE PRODUCT</button>
+    <button class="primary" id="saveBtn" onclick="saveProduct()">SAVE PRODUCT</button>
     <button class="soft" onclick="clearForm()">CLEAR</button>
    </div>
   </div>
   <div id="message"></div>
  </div>
+
  <div class="panel">
   <h3>All Products</h3>
   <div class="tablewrap">
@@ -141,10 +152,9 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
  <h2>Orders ♡</h2>
  <div class="panel">
   <p>WhatsApp orders are currently sent directly to your shop.</p>
-  <p>We have not connected a saved orders database yet.</p>
+  <p>A saved orders system has not been connected yet.</p>
  </div>
 </section>
-
 </main>
 </div>
 </div>
@@ -152,27 +162,30 @@ main{padding:14px}.stats{grid-template-columns:1fr 1fr}
 <script>
 const SUPABASE_URL="https://vbsskxiqmmhubvdpmfwy.supabase.co";
 const SUPABASE_KEY="sb_publishable_WihykkfWSdfD1ExR0kUpsg_dPxGQb4J";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let products=[];
 let editingId=null;
+let currentImage="";
+let selectedFile=null;
 
-function msg(text){
- document.getElementById("message").textContent=text;
+function message(t){
+ document.getElementById("message").textContent=t;
 }
 function safe(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
+
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const m=document.getElementById("loginMessage");
- if(!email||!password){m.textContent="Enter your email and password.";return}
+ if(!email||!password){m.textContent="Enter email and password.";return}
  m.textContent="Connecting...";
  const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){m.textContent="Login error: "+error.message;return}
+ if(error){m.textContent=error.message;return}
  openApp();
 }
 function openApp(){
@@ -185,8 +198,8 @@ async function logout(){
  location.reload();
 }
 async function checkLogin(){
- const {data,error}=await db.auth.getSession();
- if(!error&&data.session)openApp();
+ const {data}=await db.auth.getSession();
+ if(data.session)openApp();
 }
 function page(id,btn){
  ["dashboard","products","orders"].forEach(x=>
@@ -195,76 +208,145 @@ function page(id,btn){
  btn.classList.add("active");
 }
 function toggleTheme(){document.body.classList.toggle("dark")}
+
+document.getElementById("pPhoto").addEventListener("change",function(){
+ selectedFile=this.files[0]||null;
+ const preview=document.getElementById("preview");
+ if(!selectedFile){preview.style.display="none";return}
+ if(!selectedFile.type.startsWith("image/")){
+  message("Please select an image file.");
+  this.value="";
+  selectedFile=null;
+  preview.style.display="none";
+  return;
+ }
+ if(selectedFile.size>5*1024*1024){
+  message("Image is larger than 5 MB. Please choose a smaller image.");
+  this.value="";
+  selectedFile=null;
+  preview.style.display="none";
+  return;
+ }
+ preview.src=URL.createObjectURL(selectedFile);
+ preview.style.display="block";
+ message("Photo selected successfully ♡");
+});
+
+async function uploadPhoto(file){
+ const extension=(file.name.split(".").pop()||"jpg").toLowerCase();
+ const safeExtension=/^[a-z0-9]+$/.test(extension)?extension:"jpg";
+ const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+safeExtension;
+ const {error}=await db.storage.from("products").upload(path,file,{
+  cacheControl:"3600",
+  upsert:false,
+  contentType:file.type
+ });
+ if(error)throw error;
+ const {data}=db.storage.from("products").getPublicUrl(path);
+ return data.publicUrl;
+}
+
 async function loadProducts(){
- msg("Loading products...");
+ message("Loading products...");
  const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
- if(error){msg("Could not load products: "+error.message);return}
+ if(error){message("Load error: "+error.message);return}
  products=data||[];
  document.getElementById("total").textContent=products.length;
  document.getElementById("active").textContent=products.filter(p=>p.active===true).length;
  document.getElementById("rows").innerHTML=products.map(p=>`
  <tr>
- <td>${p.image?`<img src="${safe(p.image)}" alt="">`:"—"}</td>
- <td>${safe(p.name)}</td>
- <td>${safe(p.category)}</td>
- <td>$${Number(p.price||0).toFixed(2)}</td>
- <td>
- <button class="edit" onclick="editProduct('${safe(p.id)}')">Edit</button>
- <button class="delete" onclick="deleteProduct('${safe(p.id)}')">Delete</button>
- </td>
+  <td>${p.image?`<img src="${safe(p.image)}" alt="">`:"—"}</td>
+  <td>${safe(p.name)}</td>
+  <td>${safe(p.category)}</td>
+  <td>$${Number(p.price||0).toFixed(2)}</td>
+  <td>
+   <button class="edit" data-edit="${safe(p.id)}">Edit</button>
+   <button class="delete" data-delete="${safe(p.id)}">Delete</button>
+  </td>
  </tr>`).join("");
- msg("");
+ message("");
 }
+
+document.getElementById("rows").addEventListener("click",function(e){
+ const edit=e.target.closest("[data-edit]");
+ const del=e.target.closest("[data-delete]");
+ if(edit)editProduct(edit.dataset.edit);
+ if(del)deleteProduct(del.dataset.delete);
+});
+
 async function saveProduct(){
  const name=document.getElementById("pName").value.trim();
  const price=Number(document.getElementById("pPrice").value);
  const category=document.getElementById("pCategory").value;
- const image=document.getElementById("pImage").value.trim();
  const description=document.getElementById("pDescription").value.trim();
  const active=document.getElementById("pActive").checked;
+ const btn=document.getElementById("saveBtn");
 
  if(!name||!category||!Number.isFinite(price)||price<=0){
-  msg("Please enter a name, category and valid price.");return;
+  message("Enter product name, category and a valid price.");return;
  }
- const record={name,price,category,image,description,active};
- msg("Saving...");
- let result;
- if(editingId!==null){
-  result=await db.from("products").update(record).eq("id",editingId);
- }else{
-  result=await db.from("products").insert(record);
+ btn.disabled=true;
+ try{
+  message("Saving product...");
+  let image=currentImage;
+  if(selectedFile){
+   message("Uploading photo...");
+   image=await uploadPhoto(selectedFile);
+  }
+  const record={name,price,category,image,description,active};
+  let result;
+  if(editingId!==null){
+   result=await db.from("products").update(record).eq("id",editingId);
+  }else{
+   result=await db.from("products").insert(record);
+  }
+  if(result.error)throw result.error;
+  clearForm();
+  await loadProducts();
+  message("Product saved successfully ♡");
+ }catch(error){
+  message("Error: "+(error.message||String(error)));
+ }finally{
+  btn.disabled=false;
  }
- if(result.error){msg("Save error: "+result.error.message);return}
- clearForm();
- await loadProducts();
- msg("Product saved successfully ♡");
 }
+
 function editProduct(id){
  const p=products.find(x=>String(x.id)===String(id));
  if(!p)return;
  editingId=p.id;
+ currentImage=p.image||"";
+ selectedFile=null;
  document.getElementById("pName").value=p.name||"";
  document.getElementById("pPrice").value=p.price||"";
  document.getElementById("pCategory").value=p.category||"";
- document.getElementById("pImage").value=p.image||"";
  document.getElementById("pDescription").value=p.description||"";
  document.getElementById("pActive").checked=p.active!==false;
+ document.getElementById("pPhoto").value="";
+ const preview=document.getElementById("preview");
+ if(currentImage){preview.src=currentImage;preview.style.display="block"}
+ else{preview.style.display="none"}
  document.getElementById("formTitle").textContent="Edit Product";
- document.getElementById("message").textContent="Editing product...";
+ message("Choose a new photo only if you want to replace the current one.");
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 async function deleteProduct(id){
  if(!confirm("Delete this product?"))return;
  const {error}=await db.from("products").delete().eq("id",id);
- if(error){msg("Delete error: "+error.message);return}
+ if(error){message("Delete error: "+error.message);return}
  await loadProducts();
- msg("Product deleted.");
+ message("Product deleted.");
 }
+
 function clearForm(){
  editingId=null;
- ["pName","pPrice","pCategory","pImage","pDescription"].forEach(id=>
+ currentImage="";
+ selectedFile=null;
+ ["pName","pPrice","pCategory","pDescription","pPhoto"].forEach(id=>
  document.getElementById(id).value="");
  document.getElementById("pActive").checked=true;
+ document.getElementById("preview").style.display="none";
  document.getElementById("formTitle").textContent="Add New Product";
 }
 checkLogin();
