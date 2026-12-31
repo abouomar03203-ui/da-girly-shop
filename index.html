@@ -45,16 +45,8 @@ header{
  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .logo{
- display:flex;
- align-items:center;
-}
-
-.logo img{
- height:75px;
- width:auto;
- max-width:110px;
- object-fit:contain;
-}
+ font-family:'Playfair Display',serif;font-size:27px;
+ font-weight:800;letter-spacing:2px;color:var(--pink);
 }
 .nav-actions{display:flex;align-items:center;gap:8px}
 .round-btn{
@@ -307,9 +299,7 @@ body[dir="rtl"] .cart-panel.open{right:auto;left:0}
 </main>
 
 <footer>
-<a href="#" class="logo">
-    <img src="girly-logo.png" alt="DA GIRLY SHOP">
-</a>
+ <div class="logo">DA GIRLY SHOP</div>
  <p data-i18n="footerText">A little love in every detail.</p>
  <p>© 2026 DA GIRLY SHOP</p>
 </footer>
