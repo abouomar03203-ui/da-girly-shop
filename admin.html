@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,7 +92,7 @@ main{padding:14px}
  <div class="stats">
   <div class="stat"><small>Total products</small><b id="total">0</b></div>
   <div class="stat"><small>Active products</small><b id="active">0</b></div>
-  <div class="stat"><small>Categories</small><b>20</b></div>
+  <div class="stat"><small>Categories</small><b id="categoriesCount">0</b></div>
  </div>
  <div class="panel">
   <h3>Your store at a glance</h3>
@@ -109,6 +110,9 @@ main{padding:14px}
 
    <select id="pCategory">
     <option value="">Select category</option>
+    <option value="بيجامات">بيجامات</option>
+    <option value="بيغ سايز">بيغ سايز</option>
+    <option value="بليزر">بليزر</option>
     <option>Clothing</option><option>Dresses</option><option>Tops</option>
     <option>Pants</option><option>Jackets</option><option>Bags</option>
     <option>Wallets</option><option>Shoes</option><option>Jewelry</option>
@@ -252,6 +256,7 @@ async function loadProducts(){
  products=data||[];
  document.getElementById("total").textContent=products.length;
  document.getElementById("active").textContent=products.filter(p=>p.active===true).length;
+ document.getElementById("categoriesCount").textContent=new Set(products.map(p=>p.category).filter(Boolean)).size;
  document.getElementById("rows").innerHTML=products.map(p=>`
  <tr>
   <td>${p.image?`<img src="${safe(p.image)}" alt="">`:"—"}</td>
